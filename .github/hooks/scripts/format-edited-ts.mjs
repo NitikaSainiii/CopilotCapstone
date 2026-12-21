@@ -1,4 +1,4 @@
-// postToolUse: run Prettier on TypeScript files the agent just edited, limited to
+﻿// postToolUse: run Prettier on TypeScript files the agent just edited, limited to
 // the same scope as `npm run prettier` (src/ and __tests__/).
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -20,10 +20,14 @@ const files = [...new Set(collectStrings(toolArgsOf(input)))]
 
 if (files.length > 0 && existsSync(prettierBin)) {
   try {
-    execFileSync(process.execPath, [prettierBin, '--write', '--config', '.prettierrc', ...files], {
-      cwd: root,
-      stdio: ['ignore', 'ignore', 'pipe'],
-    });
+    execFileSync(
+      process.execPath,
+      [prettierBin, '--write', '--config', '.prettierrc.json', ...files],
+      {
+        cwd: root,
+        stdio: ['ignore', 'ignore', 'pipe'],
+      },
+    );
   } catch (error) {
     process.stderr.write(`format-edited-ts: prettier failed: ${String(error)}\n`);
   }

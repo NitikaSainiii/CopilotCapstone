@@ -1,0 +1,14 @@
+{
+  "servers": {
+    "epam-jira": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["mcp/jira-server.mjs"],
+      "envFile": "${workspaceFolder}/.env",
+      "env": {
+        "JIRA_BASE_URL": "https://jiraeu.epam.com",
+        "JIRA_AUTH_MODE": "bearer"
+      }
+    }
+  }
+}

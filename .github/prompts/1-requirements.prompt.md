@@ -1,10 +1,10 @@
----
+﻿---
 agent: requirements-analyst
-description: 'SDLC Step 1 – Clarify the user story and capture requirements.md'
+description: 'SDLC Step 1 - Clarify the Jira issue and capture requirements.md'
 ---
 
-Read the user story in [user-story.md](../../docs/instruction/user-story.md), or the story text that I paste below.
+Fetch Jira issue `${input:jiraIssue:EPMCDMETST-82106}` using an authenticated Jira integration or Jira MCP. Treat the Jira issue as the authoritative user story.
 
-Ask me your clarifying questions first, numbered, each with a recommended default. After I answer, write `docs/instruction/requirements.md` following your output structure, and stop for my approval.
+First extract and restate the Jira title, description, acceptance criteria and relevant metadata in a concise source summary. Ask clarifying questions before writing requirements, numbered and grouped by scope, inputs, outputs, errors, security and non-functionals, with a recommended default for each.
 
-${input:story:Optional: paste a JIRA/Confluence story here (leave empty to use user-story.md)}
+After the user answers, write `docs/LEAF-001/requirements.md`, including Jira issue key, title and source URL in the overview. Stop for approval before starting architecture.

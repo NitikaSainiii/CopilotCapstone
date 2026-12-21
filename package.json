@@ -1,0 +1,33 @@
+{
+  "name": "leaf-and-pot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "prettier:check": "prettier --check .",
+    "prettier:write": "prettier --write .",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run __tests__/unit --passWithNoTests",
+    "test:unit": "vitest run __tests__/unit --passWithNoTests",
+    "test:integration": "vitest run __tests__/integration --passWithNoTests",
+    "test:coverage": "vitest run __tests__/unit --coverage --passWithNoTests",
+    "test:coverage:all": "vitest run --coverage --passWithNoTests",
+    "build": "tsc -p tsconfig.build.json",
+    "mcp:jira": "node mcp/jira-server.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "~9.39.2",
+    "@types/node": "~24.10.1",
+    "@vitest/coverage-v8": "^4.1.12",
+    "eslint": "~9.39.2",
+    "globals": "~16.5.0",
+    "prettier": "~3.7.4",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,4 +1,4 @@
-// Shared helpers for Copilot hook scripts. Hook input arrives as JSON on stdin;
+﻿// Shared helpers for Copilot hook scripts. Hook input arrives as JSON on stdin;
 // `toolArgs` is usually a JSON-encoded string, but may already be an object.
 import process from 'node:process';
 
