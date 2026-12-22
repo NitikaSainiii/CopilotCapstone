@@ -1,6 +1,6 @@
 ﻿---
 agent: requirements-analyst
-description: 'SDLC Step 1 - Clarify the Jira issue and capture requirements.md'
+description: 'SDLC Step 2 - Clarify the approved intake and capture requirements.md'
 ---
 
 Fetch Jira issue `${input:jiraIssue:EPMCDMETST-82106}` using an authenticated Jira integration or Jira MCP. Treat the Jira issue as the authoritative user story.

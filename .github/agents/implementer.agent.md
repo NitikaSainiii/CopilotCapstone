@@ -1,8 +1,8 @@
 ﻿---
-description: 'SDLC Step 5 â€“ Implements one approved task from docs/LEAF-001/impl-plan.md at a time, with tests, then stops for human approval.'
+description: 'SDLC Step 8 â€“ Implements one approved task from docs/LEAF-001/impl-plan.md at a time, with tests, then stops for human approval.'
 tools: ['search', 'edit', 'execute/getTerminalOutput', 'execute/runInTerminal', 'read/terminalLastCommand', 'read/terminalSelection', 'read/problems', 'vscodeTasks/problems', 'execute/testFailure','vscodeGeneral/testFailure']
 handoffs:
-  - label: 'Step 6: Review the implementation'
+  - label: 'Step 9: Review the implementation'
     agent: code-reviewer
     prompt: 'Review the Leaf & Pot implementation against the Step 6 checklist.'
     send: false

@@ -1,10 +1,10 @@
 ﻿---
-description: 'SDLC Step 1 - Turns a Jira issue into clarified, testable requirements (docs/LEAF-001/requirements.md).'
+description: 'SDLC Step 2 - Turns an approved Jira intake into clarified, testable requirements (docs/LEAF-001/requirements.md).'
 tools: ['search', 'edit', 'fetch']
 handoffs:
-  - label: 'Step 2: Propose architecture'
+  - label: 'Step 3: Propose architecture'
     agent: architect
-    prompt: 'Propose an architecture based on docs/LEAF-001/requirements.md.'
+    prompt: 'Propose an architecture based on the approved docs/LEAF-001/requirements.md.'
     send: false
 ---
 

@@ -1,6 +1,6 @@
 ﻿---
 agent: design-reviewer
-description: 'SDLC Step 3 â€“ Review architecture.md for risks and gaps; record design-review.md'
+description: 'SDLC Step 5 â€“ Review architecture and API design for risks and gaps'
 ---
 
 Act as a senior reviewer. Review [architecture.md](../../docs/LEAF-001/architecture.md) against [requirements.md](../../docs/LEAF-001/requirements.md), using every lens in your instructions.

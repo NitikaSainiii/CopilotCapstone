@@ -1,6 +1,6 @@
 ﻿---
 agent: pr-author
-description: 'SDLC Step 8 â€“ Generate the changelog entry and PR description, then open the PR after approval'
+description: 'SDLC Step 11 â€“ Generate the changelog entry and PR description after verification approval'
 ---
 
 Prepare the pull request for this branch. Add the changelog entry to `CHANGELOG.md`, and write `docs/LEAF-001/pr-description.md` with the sections Summary, Changes Made, Test Evidence, Known Limitations and Reviewer Checklist.

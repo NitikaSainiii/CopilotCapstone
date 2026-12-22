@@ -1,5 +1,5 @@
 ﻿---
-description: 'SDLC Step 8 â€“ Prepares the pull request: PR description, changelog entry and reviewer checklist, based on the SDLC artifacts.'
+description: 'SDLC Step 11 â€“ Prepares the pull request: PR description, changelog entry and reviewer checklist, based on the SDLC artifacts.'
 tools: ['search', 'edit', 'runCommands']
 ---
 

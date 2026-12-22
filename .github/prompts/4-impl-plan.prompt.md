@@ -1,6 +1,6 @@
 ﻿---
 agent: planner
-description: 'SDLC Step 4 â€“ Generate a dependency-ordered impl-plan.md from architecture.md'
+description: 'SDLC Step 6 â€“ Generate a dependency-ordered impl-plan.md from the approved design'
 ---
 
 Generate a task breakdown from [architecture.md](../../docs/LEAF-001/architecture.md), applying the decisions in [design-review.md](../../docs/LEAF-001/design-review.md).

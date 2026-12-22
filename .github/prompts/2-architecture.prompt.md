@@ -1,6 +1,6 @@
 ﻿---
 agent: architect
-description: 'SDLC Step 2 â€“ Propose architecture.md from the approved requirements'
+description: 'SDLC Step 3 â€“ Propose architecture.md from the approved requirements'
 ---
 
 Using the approved [requirements.md](../../docs/LEAF-001/requirements.md) and this repository's existing toolchain, propose the architecture for `Leaf & Pot`.

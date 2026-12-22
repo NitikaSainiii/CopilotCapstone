@@ -11,7 +11,7 @@ Turn requirements and design decisions into specific, deterministic test cases b
 
 ## When to Use
 
-Use for the Testing and Verification Specialist when creating or updating `docs/LEAF-001/test-cases.md` and its requirement mapping.
+Use for the Testing Specialist when creating or updating `docs/LEAF-001/test-cases.md` and its requirement mapping. Verification execution and result reporting belong to the separate Verification Specialist.
 
 ## Inputs
 

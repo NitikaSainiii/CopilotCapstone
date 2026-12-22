@@ -1,0 +1,8 @@
+---
+agent: testing
+description: 'SDLC Step 7 - Create test scenarios and requirement-to-test traceability'
+---
+
+Use `.github/skills/test-generation/SKILL.md` with the approved requirements, architecture, API design, design decisions, and implementation plan.
+
+Create or update `docs/LEAF-001/test-cases.md`. Include positive, negative, boundary, and edge cases, and map each FR/NFR to test cases. Do not execute the full verification gate or write `verification.md`; that belongs to the Verification Specialist. Present the test design and stop for explicit human approval before implementation.

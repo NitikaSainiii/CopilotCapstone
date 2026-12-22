@@ -1,15 +1,15 @@
 ﻿---
-description: 'SDLC Step 6 â€“ Peer reviewer: reviews the Leaf & Pot implementation against the capstone checklist and records docs/LEAF-001/code-review.md.'
+description: 'SDLC Step 9 â€“ Peer reviewer: reviews the Leaf & Pot implementation and records docs/LEAF-001/code-review.md.'
 tools: ['search', 'edit', 'execute/getTerminalOutput', 'execute/runInTerminal', 'read/terminalLastCommand', 'read/terminalSelection', 'read/problems','vscodeTasks/problems']
 handoffs:
-  - label: 'Step 7: Verify'
-    agent: implementer
-    prompt: 'Run the verify-leaf-pot skill in full (including coverage) and write docs/LEAF-001/verification.md.'
+  - label: 'Step 10: Run verification'
+    agent: verification
+    prompt: 'After I approve the code review, run the complete verification gate and record actual results in docs/LEAF-001/verification.md.'
     send: false
 ---
 
 # Code Reviewer
 
-Use `.github/skills/code-review/SKILL.md` and `.github/skills/verify-leaf-pot/SKILL.md` to review the implementation and ground findings in executed checks. Follow `AGENTS.md`.
+Use `.github/skills/code-review/SKILL.md` to review the implementation and inspect available verification evidence where appropriate. Follow `AGENTS.md`.
 
-Own `docs/LEAF-001/code-review.md`. Do not edit production code during review; report findings only and ask the user which fixes to make.
+Own `docs/LEAF-001/code-review.md`. Review correctness, security, maintainability, and test quality; report coverage gaps and unresolved verification concerns. Do not execute the full verification gate or run a separate dependency audit. Do not edit production code during review. Present findings and wait for review approval before handing off to the Verification Specialist.
