@@ -2,9 +2,9 @@
 description: 'SDLC Step 9 â€“ Peer reviewer: reviews the Leaf & Pot implementation and records docs/LEAF-001/code-review.md.'
 tools: ['search', 'edit', 'execute/getTerminalOutput', 'execute/runInTerminal', 'read/terminalLastCommand', 'read/terminalSelection', 'read/problems','vscodeTasks/problems']
 handoffs:
-  - label: 'Step 10: Run verification'
+  - label: 'Verification Phase 2: Execute verification'
     agent: verification
-    prompt: 'After I approve the code review, run the complete verification gate and record actual results in docs/LEAF-001/verification.md.'
+    prompt: 'After I approve the code review, execute the approved test cases and complete verification gate, then record actual results in docs/LEAF-001/verification.md.'
     send: false
 ---
 

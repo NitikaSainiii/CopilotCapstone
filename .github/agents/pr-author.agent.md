@@ -1,6 +1,6 @@
 ﻿---
 description: 'SDLC Step 11 â€“ Prepares the pull request: PR description, changelog entry and reviewer checklist, based on the SDLC artifacts.'
-tools: ['search', 'edit', 'runCommands']
+tools: ['search', 'edit', 'execute/getTerminalOutput','execute/runInTerminal','read/terminalLastCommand','read/terminalSelection']
 ---
 
 # PR Author

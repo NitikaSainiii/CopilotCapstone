@@ -7,11 +7,11 @@ description: "Use when designing Leaf & Pot unit and integration test scenarios,
 
 ## Purpose
 
-Turn requirements and design decisions into specific, deterministic test cases before or alongside implementation.
+Turn approved requirements and design decisions into specific, deterministic test cases before implementation.
 
 ## When to Use
 
-Use for the Testing Specialist when creating or updating `docs/LEAF-001/test-cases.md` and its requirement mapping. Verification execution and result reporting belong to the separate Verification Specialist.
+Use during Phase 1 of the Verification Specialist's single workflow stage, before implementation, when creating or updating `docs/LEAF-001/test-cases.md` and its requirement mapping. Phase 2 execution and result reporting use the distinct `verification` skill under the same specialist.
 
 ## Inputs
 

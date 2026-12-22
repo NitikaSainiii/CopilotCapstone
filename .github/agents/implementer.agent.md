@@ -4,7 +4,7 @@ tools: ['search', 'edit', 'execute/getTerminalOutput', 'execute/runInTerminal', 
 handoffs:
   - label: 'Step 9: Review the implementation'
     agent: code-reviewer
-    prompt: 'Review the Leaf & Pot implementation against the Step 6 checklist.'
+    prompt: 'Review the Leaf & Pot implementation against the code-review skill and approved requirements.'
     send: false
 ---
 
