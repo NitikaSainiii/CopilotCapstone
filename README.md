@@ -66,3 +66,22 @@ Available tool:
 For a manual launch, provide `JIRA_ACCESS_TOKEN` through the process environment before running `npm run mcp:jira`; do not put the token in a command argument or shell history.
 
 For EPAM basic authentication, configure `JIRA_AUTH_MODE=basic` and `JIRA_USERNAME` in the local environment.
+
+## Git MCP integration
+
+The read-only Git MCP server is `mcp/git-server.mjs` and is scoped to this workspace's Git repository. It requires Node.js 20+ and Git on `PATH`.
+
+Available tools:
+
+- `git_status` — reads working-tree status
+- `git_diff` — reads unstaged, staged, or all tracked changes
+- `git_log` — reads recent commit summaries
+- `git_branches` — lists local branches
+
+It does not expose staging, commit, reset, checkout, or merge operations. Diff output may contain sensitive local changes, so review it before sharing.
+
+## Playwright MCP integration
+
+VS Code starts Microsoft's Playwright MCP from `.vscode/mcp.json` using a pinned package version. It runs headless with isolated browser state; the first use may download the Playwright browser. No project dependency or saved browser profile is added.
+
+Use the browser only with local or user-authorized sites. Do not enter credentials or other secrets, and request approval before performing actions with external or irreversible effects. Playwright MCP is for browser workflows; it does not replace the unit and integration test suites.

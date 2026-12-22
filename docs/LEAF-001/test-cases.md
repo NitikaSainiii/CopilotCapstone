@@ -1,5 +1,7 @@
 # LEAF-001 Test Cases
 
+Status: approved by user on 2026-12-22.
+
 | Test ID | Area                                                           | Requirement       | Evidence                                                                      |
 | ------- | -------------------------------------------------------------- | ----------------- | ----------------------------------------------------------------------------- |
 | UT-1    | Plant input validation and safe integer bounds                 | FR-1, NFR-1       | `__tests__/unit/validation.test.ts`                                           |
@@ -14,3 +16,11 @@
 | IT-3    | Duplicate and oversell rejection                               | FR-2, FR-4        | `__tests__/integration/shop.test.ts`                                          |
 | IT-4    | Receipt content quality and placeholder/escape checks          | FR-5, NFR-3       | `__tests__/integration/shop.test.ts`                                          |
 | IT-5    | Request body size rejection, HTML escaping, and form parsing   | NFR-3             | `__tests__/unit/server-extra.test.ts`, `__tests__/unit/coverage-gaps.test.ts` |
+
+## Coverage gate
+
+The verification gate requires at least 90% statements, branches, functions, and lines. Unit tests cover domain and persistence behavior; integration tests cover HTTP, HTML, JSON, and receipt content.
+
+## Approval state
+
+Approved by explicit human review. Test design permits development to begin one approved wave at a time.

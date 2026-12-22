@@ -1,6 +1,6 @@
 # LEAF-001 Implementation Plan
 
-Status: implementation code is present; workflow stages remain pending because no human approvals are recorded. This plan is retrospective until the requirements, architecture and test design are approved.
+Status: approved by user on 2026-12-22.
 
 ## Dependency-ordered waves
 
@@ -12,11 +12,21 @@ Status: implementation code is present; workflow stages remain pending because n
 6. Native HTTP server, input limits and HTML pages; depends on waves 1–5.
 7. Entry point, integration tests, content-quality checks and verification; depends on waves 1–6.
 
+## Acceptance criteria
+
+- Wave 1 must establish integer-cent, validated domain types and error behavior.
+- Wave 2 must provide missing/corrupt-state recovery and atomic JSON persistence.
+- Wave 3 must support unique case-insensitive plant names and ratings.
+- Wave 4 must serialize stock mutations and prevent overselling and unsafe totals.
+- Wave 5 must generate escaped Markdown receipts under `data/receipts/`.
+- Wave 6 must expose the approved routes and HTML boundaries with size limits.
+- Wave 7 must integrate entry-point composition and run the complete verification gate.
+
 ## Gate status
 
-- All implementation waves are blocked for formal workflow progression until their named prerequisite artifacts receive human approval.
-- The code and tests currently exist, but their presence does not record approval or prove a stage was completed through the approved workflow.
-- No workflow stage or approval metadata has been advanced by this plan update.
+- Test design must receive separate explicit approval before implementation waves may start.
+- The code and tests currently exist, but their presence does not replace implementation, test-design, code-review, or verification gates.
+- Residual cross-file receipt/state atomicity remains a design-review issue requiring recovery or compensation before it can be considered resolved.
 
 ## Definition of Done
 
@@ -24,4 +34,4 @@ Status: implementation code is present; workflow stages remain pending because n
 - Unit and integration tests pass.
 - Receipt, stock, corrupt-state and escaping cases are covered.
 - Full verification outputs are recorded.
-- Approval metadata remains unchanged unless explicitly approved by the user.
+- Each implementation wave stops for explicit approval before the next wave begins.

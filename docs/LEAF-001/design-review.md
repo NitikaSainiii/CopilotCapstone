@@ -1,12 +1,12 @@
 # LEAF-001 Architecture Design Review
 
-Status: retrospective review draft; human approval pending. This review does not advance the workflow stage.
+Status: approved by user on 2026-12-22.
 
 ## Source and scope
 
 - Jira source: [EPMCDMETST-82106](https://jiraeu.epam.com/browse/EPMCDMETST-82106)
 - Reviewed: `architecture.md`, `api-design.md`, and the current implementation structure.
-- The design artifacts remain drafts until explicitly approved.
+- The requirements, architecture, and API-design artifacts are approved gates.
 
 ## Findings and disposition
 
@@ -21,4 +21,8 @@ Status: retrospective review draft; human approval pending. This review does not
 
 ## Decision
 
-The existing native HTTP, JSON persistence, store, validation, and receipt component boundaries remain appropriate for the stated story. No application runtime dependency was added. The changes above improve failure handling and input safety, but this design review remains unapproved pending human review of the requirements and residual cross-file atomicity risk.
+The existing native HTTP, JSON persistence, store, validation, and receipt component boundaries remain appropriate for the stated story. No application runtime dependency was added. The changes above improve failure handling and input safety. Cross-file atomicity remains a residual risk requiring explicit recovery or compensation design.
+
+## Approval state
+
+Approved by explicit human review. This approval permits implementation planning to proceed; it does not approve implementation waves or later workflow gates.

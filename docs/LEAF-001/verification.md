@@ -1,6 +1,6 @@
 # LEAF-001 Verification Evidence
 
-Status: local verification passed on 2026-12-21. This evidence does not approve any workflow stage. Jira source: [EPMCDMETST-82106](https://jiraeu.epam.com/browse/EPMCDMETST-82106); a read-only live Jira lookup succeeded during this session.
+Status: approved by user on 2026-12-22. Jira source: [EPMCDMETST-82106](https://jiraeu.epam.com/browse/EPMCDMETST-82106); live Jira lookup succeeded.
 
 ## Verification gate
 
@@ -24,25 +24,26 @@ Status: local verification passed on 2026-12-21. This evidence does not approve 
 | Functions  |   92.98% (53/57) |       90% |
 | Lines      | 96.42% (216/224) |       90% |
 
-## Regression and content-quality evidence
+## Requirement evidence
 
-- Failed receipt writing and failed state persistence leave in-memory stock unchanged and do not expose an order.
-- Unsafe totals from persisted plant data are rejected without committing stock changes.
-- Requests larger than 1 MiB are rejected with HTTP 413.
-- Integration tests inspect generated receipt Markdown for heading, item, quantity, unit price, total, timestamp, escaped content, and absence of invalid placeholders.
-- Integration tests inspect rendered inventory HTML for the `Not Found` optional-description display.
-- Corrupt state, duplicate names, concurrent orders, overselling, ratings, receipt regeneration, and search behavior have test coverage.
+- FR-1: Plant creation is implemented and unit/integration covered.
+- FR-2: Case-insensitive duplicate names are rejected and covered.
+- FR-3: Partial case-insensitive name/category search is covered.
+- FR-4: Validated, serialized stock mutations prevent overselling and unsafe totals.
+- FR-5: Sequential order IDs and Markdown receipts are covered by integration tests.
+- FR-6: Ratings from 1 through 5 and average or `No ratings yet` behavior are covered.
+- FR-7: Missing, malformed and invalid JSON state starts empty.
+- FR-8: Missing optional values render as `Not Found`.
+- NFR-1–NFR-4: Integer cents, injected boundaries, escaping and mutation serialization are covered.
+- NFR-5: Full unit/integration coverage exceeds configured thresholds.
 
-## Dependency safety
+## Remaining limitation
 
-- `npm audit`: zero vulnerabilities across runtime and development dependencies.
+CR-5: state JSON and receipt Markdown are separate writes. A failed state save can leave an orphan receipt even though in-memory state remains unchanged. This residual risk is explicitly deferred by human code-review approval.
 
-## Remaining limitations
+## Approval state
 
-- State JSON and receipt Markdown are separate files. The regression test confirms a failed state save leaves an orphan receipt even though inventory and order state remain unchanged; cross-file compensation/recovery remains a design item.
-- Requirements, architecture, test design, and the retrospective design review remain drafts pending human approval.
-- No CI run or pull request exists yet; only local checks are reported here.
-- The full PR file-by-file inventory must be generated from the eventual approved branch diff.
+Approved by explicit human review on 2026-12-22. This approval permits PR preparation to proceed, but push and PR creation remain separate outward-facing approvals.
 
 ## Secret handling
 

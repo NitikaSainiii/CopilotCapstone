@@ -9,6 +9,16 @@
         "JIRA_BASE_URL": "https://jiraeu.epam.com",
         "JIRA_AUTH_MODE": "bearer"
       }
+    },
+    "leaf-pot-git": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["mcp/git-server.mjs", "${workspaceFolder}"]
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["--yes", "@playwright/mcp@0.0.88", "--isolated", "--headless"]
     }
   }
 }

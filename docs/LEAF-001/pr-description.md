@@ -1,52 +1,59 @@
-# Draft Pull Request Description
+# Pull Request Description
 
-Status: draft only. Do not push or open a PR until the human approves the workflow artifacts, reviews the remaining limitation, and the complete branch diff is available for file-by-file accounting.
+Status: prepared and opened. Pull request [#1](https://github.com/NitikaSainiii/CopilotCapstone/pull/1) is open from `CopilotProject` into `main`.
 
 ## Summary
 
-This change hardens the Leaf & Pot plant inventory and ordering application against failed persistence and oversized HTTP requests while expanding tests for rendered receipts and missing optional fields. It also updates dependency versions, verification guidance, Jira token setup documentation, and SDLC evidence for the current Jira story.
+This PR advances the approved LEAF-001 implementation through the staged Leaf & Pot workflow and records the final requirements, architecture, API design, test design, code review, verification evidence, and workflow approvals.
 
-## Changes Made
+## Jira
 
-- **Application:** `src/store.ts` clones state before serialized mutations and commits it only after persistence succeeds; `src/server.ts` caps request bodies at 1 MiB and returns HTTP 413 when exceeded.
-- **Tests:** unit and integration suites cover failed persistence, unsafe totals, oversized bodies, receipt content, rendered `Not Found`, ratings, and additional parser/lifecycle edge cases.
-- **Dependencies and CI:** updated `package.json` and `package-lock.json`; added `npm audit` to `.github/workflows/nodejs.yml`.
-- **Copilot workflow:** fixed `.github/hooks/scripts/format-edited-ts.mjs`; aligned `.github/skills/verify-leaf-pot/SKILL.md`, `.github/prompts/7-verify.prompt.md`, `.github/prompts/8-pull-request.prompt.md`, and `.github/agents/pr-author.agent.md` with the current project paths and commands.
-- **Project guidance:** updated `README.md` and `CHANGELOG.md` for `.env`-based Jira MCP configuration and the remediation.
-- **SDLC evidence:** updated `docs/LEAF-001/requirements.md`, `test-cases.md`, `impl-plan.md`, and `verification.md`; added draft `design-review.md` and `code-review.md`.
+- Story: [EPMCDMETST-82106](https://jiraeu.epam.com/browse/EPMCDMETST-82106)
+- Title: Implement Plant and Customer Order Management with Inventory Tracking and Receipt Generation
 
-This is not yet a complete inventory of all changes in the eventual pull request. The current workspace contains pre-existing untracked/modified project work, and the branch diff must be generated and reconciled before submission.
+## Changes
 
-## Test Evidence
+- Completed the approved SDLC artifacts under `docs/LEAF-001/`.
+- Recorded explicit approvals in `workflow/workflow-state.json`.
+- Verified the native HTTP, inventory, search, rating, order, persistence, and receipt implementation.
+- Recorded CR-5 as an explicitly deferred residual risk in code review and verification evidence.
+- Confirmed `.env` remains untracked and ignored.
 
-Local checks run on 2026-12-21:
+## Verification
 
 - `npm run lint`: passed.
 - `npm run prettier:check`: passed.
 - `npm run check-types`: passed.
-- `npm test`: 25 tests passed across 9 unit test files.
-- `npm run test:integration`: 3 tests passed.
-- `npm run test:coverage:all`: 28 tests passed; statements 96.38%, branches 90.41%, functions 92.98%, lines 96.42%.
+- `npm test`: 25 unit tests passed across 9 test files.
+- `npm run test:integration`: 3 integration tests passed.
+- `npm run test:coverage:all`: 28 tests passed; 96.38% statements, 90.41% branches, 92.98% functions, and 96.42% lines.
 - `npm run build`: passed.
-- `npm audit`: zero vulnerabilities.
-- CI link: not available; no CI run or PR exists yet.
+- `npm audit`: 0 vulnerabilities.
 
-See `docs/LEAF-001/verification.md` for the detailed evidence.
+## Pull request status
 
-## Known Limitations
+- Branch: `CopilotProject`
+- Base: `main`
+- PR: [#1](https://github.com/NitikaSainiii/CopilotCapstone/pull/1)
+- State: Open
+- GitHub checks: 3 successful checks
+- Merge conflicts: None
+- Merge: Not performed
 
-- State JSON and receipt Markdown are separate writes. A failure between receipt creation and state persistence may leave an orphan receipt; a recovery/compensation design and test remain open.
-- Requirements, architecture, test design, and the retrospective review artifacts remain drafts pending human approval.
-- This document does not account for every existing repository change; regenerate the complete file list from the approved branch diff before opening a PR.
-- Workflow approval metadata has not been changed.
+## Known limitation
 
-## Reviewer Checklist
+CR-5: receipt Markdown and state JSON are separate writes. A failed state save can leave an orphan receipt. The risk is covered by regression evidence and explicitly deferred; no compensation or recovery behavior is included.
 
-- [ ] Confirm the Jira story and draft requirements are the approved scope.
-- [ ] Review the open receipt/state failure consistency limitation and approve a recovery strategy.
-- [ ] Verify every requirement maps to implementation and passing tests.
-- [ ] Confirm secrets remain outside tracked files and logs.
-- [ ] Confirm `npm audit` is clean and CI includes the audit step.
-- [ ] Review the complete branch diff and ensure every added/modified file is listed above before PR submission.
-- [ ] Confirm all local verification commands pass and review any CI results.
-- [ ] Approve the workflow stage before merge preparation.
+## Reviewer checklist
+
+- [ ] Review the approved Jira story and requirements traceability.
+- [ ] Confirm the architecture and API design reflect the approved scope.
+- [ ] Confirm all implementation waves stopped at their approval gates.
+- [ ] Review the deferred CR-5 residual risk.
+- [ ] Confirm all verification evidence is complete.
+- [ ] Confirm no secrets or runtime JSON/receipts are included.
+- [ ] Approve merge readiness before merging.
+
+## Outward-facing status
+
+The branch is pushed and PR #1 is open. No merge has been performed.

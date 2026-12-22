@@ -1,11 +1,25 @@
-# LEAF-001 Requirements (Implementation Draft)
+# LEAF-001 Requirements
 
-Status: draft; not approved as a workflow gate.
+Status: approved by user on 2026-12-22.
 
 ## Source
 
 - Jira: [EPMCDMETST-82106](https://jiraeu.epam.com/browse/EPMCDMETST-82106)
-- The Jira story is authoritative. Clarifications and approval decisions must be recorded here before this draft becomes an approved workflow gate.
+- Title: Implement Plant and Customer Order Management with Inventory Tracking and Receipt Generation
+- Jira issue status: Open
+- The Jira story is authoritative. Clarifications and approval decisions are recorded below.
+
+## Clarifications log
+
+- CL-1: The application does not require customer or operator accounts. User answer: No accounts.
+- CL-2: Plant names must be unique case-insensitively. User answer: Case-insensitive unique.
+- CL-3: Successful order IDs are assigned sequentially. User answer: Sequential IDs.
+- CL-4: Search is partial and case-insensitive across plant name and category. User answer: Partial case-insensitive.
+- CL-5: Missing optional values display as `Not Found`. User answer: `Not Found`.
+
+## Overview
+
+Leaf & Pot provides a shop operator with inventory maintenance, plant search, safe order processing, Markdown receipt generation and customer ratings. External HTTP, persistence and time boundaries remain explicit and testable.
 
 ## Functional requirements
 
@@ -31,6 +45,11 @@ Status: draft; not approved as a workflow gate.
 - Accounts and authentication
 - External databases
 - Production deployment
+
+## Assumptions and open questions
+
+- Runtime state and generated receipts remain excluded from Git version control.
+- No open clarification questions remain for the confirmed decisions above.
 
 ## Traceability
 

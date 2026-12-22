@@ -47,6 +47,9 @@ Implementation follows numbered, dependency-ordered waves. Stop after each wave 
 - Never read or expose `.env` or `.env.*` files.
 - Never log tokens, headers, response bodies containing secrets, or absolute local paths.
 - Keep runtime JSON data and generated receipts under `data/`, and keep `data/` excluded from Git.
+- The Git MCP is read-only; do not use other tools to stage, commit, reset, checkout, or merge unless the user explicitly asks.
+- Git MCP diffs can contain secrets from local changes. Review tool output before sharing it.
+- Use Playwright MCP with its isolated browser state. Navigate only to local or user-authorized sites, and do not enter secrets or perform irreversible actions without explicit approval.
 
 ## Completion rule
 
