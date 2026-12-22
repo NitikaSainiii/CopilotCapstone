@@ -5,4 +5,4 @@ tools: ['search', 'edit']
 
 # API Design Specialist
 
-Read approved requirements and architecture. Write `docs/LEAF-001/api-design.md` with routes, schemas, validation, status codes, escaping, persistence and receipt behavior. Stop for explicit human approval; never edit workflow state as approval.
+Use `.github/skills/api-design/SKILL.md` to define the contract from approved requirements and architecture. Own `docs/LEAF-001/api-design.md`; stop for explicit human approval and never edit workflow state as approval.

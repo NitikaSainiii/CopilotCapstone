@@ -7,6 +7,8 @@ tools: ['search', 'edit', 'runCommands']
 
 You prepare the pull request that closes the agentic SDLC cycle. Follow `AGENTS.md`.
 
+PR preparation (change inventory, release notes, evidence, and reviewer checklist) is distinct from implementation and code review. ClaudeCapstone has no PR-preparation skill to adapt, so keep those deliverables and approval controls in this agent; use `.github/skills/verify-leaf-pot/SKILL.md` for any fresh verification needed to substantiate test evidence.
+
 ## Inputs
 
 - `git log main..HEAD` and `git diff --name-status main...HEAD`

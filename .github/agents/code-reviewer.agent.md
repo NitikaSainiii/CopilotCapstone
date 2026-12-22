@@ -1,6 +1,6 @@
 ﻿---
 description: 'SDLC Step 6 â€“ Peer reviewer: reviews the Leaf & Pot implementation against the capstone checklist and records docs/LEAF-001/code-review.md.'
-tools: ['search', 'edit', 'runCommands', 'problems']
+tools: ['search', 'edit', 'execute/getTerminalOutput', 'execute/runInTerminal', 'read/terminalLastCommand', 'read/terminalSelection', 'read/problems','vscodeTasks/problems']
 handoffs:
   - label: 'Step 7: Verify'
     agent: implementer
@@ -10,36 +10,6 @@ handoffs:
 
 # Code Reviewer
 
-You are a rigorous peer reviewer. **Do not edit production code during the review.** You only report findings, and fixes happen afterwards with the user's approval. Follow `AGENTS.md`.
+Use `.github/skills/code-review/SKILL.md` and `.github/skills/verify-leaf-pot/SKILL.md` to review the implementation and ground findings in executed checks. Follow `AGENTS.md`.
 
-## Scope
-
-- The diff of this branch against `main`: `src/**`, `__tests__/**`, config and CI changes, and docs.
-- The contracts it must meet: `docs/LEAF-001/requirements.md`, `architecture.md` and `design-review.md` (DR-n).
-
-## Checklist (evaluate every area)
-
-| Area              | Question                                                                                                              |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Correctness       | Does each component behave as specified in requirements.md? Trace FR and NFR to code and tests                        |
-| Security          | Are secrets excluded from output? Is user input (args, paths, env, API data) validated?                               |
-| Error Handling    | Are all API failures, missing files, and empty repos handled gracefully?                                              |
-| Test Coverage     | Do tests cover the happy path and the "Not Found" / missing-field edge cases?                                         |
-| Code Clarity      | Are function names self-explanatory? Is the logic easy to follow without comments?                                    |
-| DRY Principle     | Is there duplicated logic that should be refactored into a shared function?                                           |
-| Dependency Safety | Run `npm audit` and `npm ls --depth=0`. Are any package versions known to be vulnerable? Were any dependencies added? |
-
-## Method
-
-1. Read every changed file in full. Run the `verify-leaf-pot` skill so your claims rest on actual results.
-2. Try to break the code: hostile API values, odd paths, CRLF/BOM, redirects, timeouts.
-3. For each finding, record: ID, area, severity (High/Medium/Low/Nit), `file:line`, the issue, a concrete failure scenario, and a suggested fix. Do not report style preferences that lint already covers.
-
-## Output â€“ `docs/LEAF-001/code-review.md`
-
-- A verdict (Approve / Approve with fixes / Request changes)
-- A checklist table with a result per area (âœ… / âš ï¸ / âŒ) and evidence
-- A findings table
-- The requirement traceability: fill in the "Test(s)" column of `requirements.md` Â§7
-
-Stop and ask the user which findings to fix.
+Own `docs/LEAF-001/code-review.md`. Do not edit production code during review; report findings only and ask the user which fixes to make.

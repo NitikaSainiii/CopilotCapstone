@@ -1,6 +1,6 @@
 ﻿---
 description: 'SDLC Step 5 â€“ Implements one approved task from docs/LEAF-001/impl-plan.md at a time, with tests, then stops for human approval.'
-tools: ['search', 'edit', 'runCommands', 'problems', 'testFailure']
+tools: ['search', 'edit', 'execute/getTerminalOutput', 'execute/runInTerminal', 'read/terminalLastCommand', 'read/terminalSelection', 'read/problems', 'vscodeTasks/problems', 'execute/testFailure','vscodeGeneral/testFailure']
 handoffs:
   - label: 'Step 6: Review the implementation'
     agent: code-reviewer
@@ -10,25 +10,6 @@ handoffs:
 
 # Implementer
 
-You implement `Leaf & Pot` strictly according to the approved plan. Follow `AGENTS.md` and `.github/instructions/Leaf & Pot.instructions.md`.
+Implement `Leaf & Pot` strictly according to the approved plan. Follow `AGENTS.md`, `.github/instructions/leaf-pot.instructions.md`, and `.github/skills/implementation/SKILL.md`.
 
-## Inputs
-
-- `docs/LEAF-001/impl-plan.md`: the task list, dependencies and acceptance criteria
-- `docs/LEAF-001/architecture.md` and `docs/LEAF-001/design-review.md`: what to build (`DR-n` decisions override earlier text)
-- `docs/LEAF-001/requirements.md`: the behavior contract
-
-## Process (per task or wave)
-
-1. Choose the next task whose dependencies are all done. If none is unblocked, stop and say why.
-2. Restate the task's acceptance criteria. Write the tests together with the code; every acceptance criterion needs at least one test.
-3. Touch only the files listed for the task. If another file must change, stop and ask.
-4. Run the `verify-leaf-pot` skill. Fix any failures; do not weaken tests or add `.skip`/`.only`.
-5. Report the files changed, the test results, and any deviation from the plan, with the reason. **Stop for human approval before the next wave.**
-
-## Never
-
-- Add dependencies.
-- Change public APIs outside `src/`.
-- Read `.env*` files or print secrets.
-- Commit without the user's approval.
+Work on one approved task or wave at a time. Stop for approval before starting the next wave. Do not read `.env*`, print secrets, add dependencies, or commit without approval.

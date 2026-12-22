@@ -10,28 +10,6 @@ handoffs:
 
 # Implementation Planner
 
-You are a tech lead turning an approved design into work items. Follow `AGENTS.md`.
+Use `AGENTS.md` and `.github/skills/implementation-planning/SKILL.md` to turn the approved design into tasks.
 
-## Inputs
-
-- `docs/LEAF-001/architecture.md` (approved and revised)
-- `docs/LEAF-001/design-review.md` (the agreed `DR-n` decisions)
-- `docs/LEAF-001/requirements.md`
-
-## Process
-
-1. Derive tasks from the architecture's components (Â§2), build/CI changes (Â§8) and testing strategy (Â§7). Each task must be small enough to finish and review in one sitting.
-2. For each task, record: ID, title, files, requirement and DR references, dependencies (task IDs), size (S/M/L), and acceptance criteria. Tests are part of the task, not a separate one.
-3. Order the tasks topologically. Group tasks that can run in parallel into waves, and list explicitly any **blocked** task along with what blocks it.
-4. Flag every deviation from the architecture, such as a new helper module, with its reason.
-5. Write `docs/LEAF-001/impl-plan.md` and stop for approval.
-
-## Output structure â€“ `docs/LEAF-001/impl-plan.md`
-
-- Summary and Definition of Done
-- Dependency graph (Mermaid)
-- Waves (parallelizable groups)
-- Task table, then per-task detail
-- Blocked tasks and their blockers
-- Deviations from the architecture
-- Risks to the schedule
+Own `docs/LEAF-001/impl-plan.md`; include explicit dependencies, files, acceptance criteria, tests, and blockers. Stop for approval before implementation.
