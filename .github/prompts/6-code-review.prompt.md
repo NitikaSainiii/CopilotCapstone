@@ -1,8 +1,8 @@
----
+﻿---
 agent: code-reviewer
-description: 'SDLC Step 6 – Structured peer review of the doc-sync implementation'
+description: 'SDLC Step 9 â€“ Structured peer review of the Leaf & Pot implementation'
 ---
 
-Review this branch's doc-sync implementation against every area of your checklist (Correctness, Security, Error Handling, Test Coverage, Code Clarity, DRY, Dependency Safety).
+Review this branch's Leaf & Pot implementation for correctness, security, error handling, test quality and coverage, maintainability, and clarity. Review available verification evidence where appropriate; report missing coverage and unresolved verification concerns without running the full verification gate.
 
-Run `npm audit` for dependency safety. Write `docs/instruction/code-review.md`, fill in the traceability table in `requirements.md`, and then stop and ask me which findings to fix.
+Write `docs/LEAF-001/code-review.md` and update the requirement traceability table in `requirements.md` with test references. Do not run a separate `npm audit`; dependency audit belongs to the canonical verification gate. Present findings and stop for my approval before handing off to the Verification Specialist.
