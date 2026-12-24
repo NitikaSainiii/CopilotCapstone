@@ -1,6 +1,6 @@
 ﻿---
 description: 'SDLC Step 2 - Turns an approved Jira intake into clarified, testable requirements (docs/LEAF-001/requirements.md).'
-tools: ['search', 'edit', 'fetch']
+tools: ['search', 'edit', 'web/fetch']
 handoffs:
   - label: 'Step 3: Propose architecture'
     agent: architect
