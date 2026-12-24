@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "name": "Leaf & Pot SDLC",
+  "description": "Ordered repository bootstrap and LEAF-001 delivery stages with human approval gates.",
+  "reference": "https://github.com/NitikaSainiii/ClaudeCapstone",
+  "approvalAuthority": "Explicit human approval in the current conversation. workflow/workflow-state.json is advisory only.",
+  "nodes": [
+    {
+      "id": "kit-baseline",
+      "label": "Repository baseline",
+      "group": "bootstrap",
+      "artifact": null,
+      "agent": null,
+      "approvalRequired": true
+    },
+    {
+      "id": "toolchain",
+      "label": "Toolchain",
+      "group": "bootstrap",
+      "artifact": null,
+      "agent": null,
+      "approvalRequired": true
+    },
+    {
+      "id": "shared-guidance",
+      "label": "Shared guidance",
+      "group": "bootstrap",
+      "artifact": null,
+      "agent": null,
+      "approvalRequired": true
+    },
+    {
+      "id": "workflow-kit",
+      "label": "Workflow kit",
+      "group": "bootstrap",
+      "artifact": null,
+      "agent": null,
+      "approvalRequired": true
+    },
+    {
+      "id": "specialists",
+      "label": "Specialist agents",
+      "group": "bootstrap",
+      "artifact": null,
+      "agent": null,
+      "approvalRequired": true
+    },
+    {
+      "id": "intake",
+      "label": "Intake",
+      "group": "sdlc",
+      "artifact": "docs/LEAF-001/intake-summary.md",
+      "agent": "intake",
+      "approvalRequired": true
+    },
+    {
+      "id": "requirements",
+      "label": "Requirements",
+      "group": "sdlc",
+      "artifact": "docs/LEAF-001/requirements.md",
+      "agent": "requirements-analyst",
+      "approvalRequired": true
+    },
+    {
+      "id": "architecture",
+      "label": "Architecture",
+      "group": "sdlc",
+      "artifact": "docs/LEAF-001/architecture.md",
+      "agent": "architect",
+      "approvalRequired": true
+    },
+    {
+      "id": "api-design",
+      "label": "API design",
+      "group": "sdlc",
+      "artifact": "docs/LEAF-001/api-design.md",
+      "agent": "api-design",
+      "approvalRequired": true
+    },
+    {
+      "id": "design-review",
+      "label": "Design review",
+      "group": "sdlc",
+      "artifact": "docs/LEAF-001/design-review.md",
+      "agent": "design-reviewer",
+      "approvalRequired": true
+    },
+    {
+      "id": "implementation-plan",
+      "label": "Implementation planning",
+      "group": "sdlc",
+      "artifact": "docs/LEAF-001/impl-plan.md",
+      "agent": "planner",
+      "approvalRequired": true
+    },
+    {
+      "id": "test-design",
+      "label": "Test design",
+      "group": "sdlc",
+      "artifact": "docs/LEAF-001/test-cases.md",
+      "agent": "verification",
+      "approvalRequired": true
+    },
+    {
+      "id": "development",
+      "label": "Development",
+      "group": "sdlc",
+      "artifact": "docs/LEAF-001/development-report.md",
+      "agent": "implementer",
+      "approvalRequired": true,
+      "approvalUnit": "Each implementation wave",
+      "substeps": [
+        "development-wave-1",
+        "development-wave-2",
+        "development-wave-3",
+        "development-wave-4",
+        "development-wave-5",
+        "development-wave-6",
+        "development-wave-7"
+      ]
+    },
+    {
+      "id": "code-review",
+      "label": "Code review",
+      "group": "sdlc",
+      "artifact": "docs/LEAF-001/code-review.md",
+      "agent": "code-reviewer",
+      "approvalRequired": true
+    },
+    {
+      "id": "verification",
+      "label": "Verification",
+      "group": "sdlc",
+      "artifact": "docs/LEAF-001/verification.md",
+      "agent": "verification",
+      "approvalRequired": true
+    },
+    {
+      "id": "pr",
+      "label": "PR preparation",
+      "group": "sdlc",
+      "artifact": "docs/LEAF-001/pr-description.md",
+      "additionalArtifacts": ["CHANGELOG.md"],
+      "agent": "pr-author",
+      "approvalRequired": true,
+      "externalActionRequiresSeparateApproval": true
+    }
+  ],
+  "edges": [
+    { "from": "kit-baseline", "to": "toolchain", "type": "requires" },
+    { "from": "toolchain", "to": "shared-guidance", "type": "requires" },
+    { "from": "shared-guidance", "to": "workflow-kit", "type": "requires" },
+    { "from": "workflow-kit", "to": "specialists", "type": "requires" },
+    { "from": "specialists", "to": "intake", "type": "requires" },
+    { "from": "intake", "to": "requirements", "type": "requires" },
+    { "from": "requirements", "to": "architecture", "type": "requires" },
+    { "from": "architecture", "to": "api-design", "type": "requires" },
+    { "from": "api-design", "to": "design-review", "type": "requires" },
+    { "from": "design-review", "to": "implementation-plan", "type": "requires" },
+    { "from": "implementation-plan", "to": "test-design", "type": "requires" },
+    { "from": "test-design", "to": "development", "type": "requires" },
+    { "from": "development", "to": "code-review", "type": "requires" },
+    { "from": "code-review", "to": "verification", "type": "requires" },
+    { "from": "verification", "to": "pr", "type": "requires" }
+  ]
+}
